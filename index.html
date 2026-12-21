@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세실봇 — 디스코드에서 바로 보는 니케 스펙표 봇</title>
+<meta name="description" content="니케 협동작전 스펙표(구글 시트)를 디스코드 슬래시 명령으로 바로 보여 주는 봇">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>세실</b>봇</a>
+  <nav><a href="#setup">처음 설정</a><a href="#commands">명령어</a><a href="privacy.html">개인정보</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">NIKKE · DISCORD BOT</div>
+  <h1>디스코드에서 바로 보는<br>니케 스펙표 봇</h1>
+  <p>협동작전 스펙표를 구글 시트에 적어 두면, 서버 멤버 누구나 슬래시 명령으로 지휘관별 스펙·우공합·순위·콘솔 레벨을 바로 볼 수 있어요.</p>
+  <!-- 1547573884717637762 를 개발자 포털의 Application ID 로 바꾸세요 -->
+  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1547573884717637762&amp;permissions=8&amp;scope=bot+applications.commands">서버에 초대하기</a>
+  <a class="btn ghost" href="#setup">설정 방법 보기</a>
+</div></div>
+
+<main class="wrap">
+<section id="setup">
+  <h2>처음 설정<small>서버 관리자가 한 번만 하면 돼요.</small></h2>
+  <ol class="steps">
+    <li><strong><a href="https://docs.google.com/spreadsheets/d/1_Faap0JwXzSWHOFXR8ohKkYQlvlOGbGzKl5WwWkJLTI/copy">양식 사본 만들기</a></strong>
+      <span>세실봇 육성표 템플릿의 사본을 만들고 스펙을 채워 주세요. 탭 이름은 바꾸지 마세요.</span></li>
+    <li><strong>사본의 공유 설정 바꾸기</strong>
+      <span><b>링크가 있는 모든 사용자(편집자)</b>로 바꿔 주세요. 사본은 처음에 비공개예요.<br>
+      링크 공유가 싫으면 세실봇 계정에 보기 권한으로 공유해도 돼요. 계정 주소는 <code>/도움말</code>에서 볼 수 있어요.</span></li>
+    <li><strong><code>/시트설정</code> 으로 연결하기</strong>
+      <span>시트 주소를 넣으면 이 서버에서 쓸 시트로 연결돼요.</span></li>
+    <li><strong>세실봇을 쓸 채널에서 <code>/채널설정</code></strong>
+      <span>그 채널에서만 세실봇 명령을 쓰고, 세실봇 공지도 그 채널로 받아요.</span></li>
+    <li><strong>멤버들이 시트에 정보 적기</strong>
+      <span>멤버들이 자기 닉네임과 보유한 니케 정보를 직접 적으면 사용 준비 끝이에요.<br>
+      새로 적은 내용은 최대 5분 뒤 반영돼요. 바로 보려면 관리자가 <code>/갱신</code> 을 해요.</span></li>
+  </ol>
+  <div class="warn"><b>⚠️ <code>/채널설정</code> 을 안 하면</b>
+    <ul><li>모든 채널에서 세실봇 명령을 쓸 수 있어요.</li>
+    <li>세실봇 공지가 시스템 채널이나 첫 채널로 가서 규칙·공지 채널에 올라갈 수 있어요. 꼭 설정해 주세요.</li></ul>
+  </div>
+</section>
+
+<section id="commands">
+  <h2>명령어</h2>
+  <div class="cmds">
+    <div class="card"><h3>누구나</h3><ul>
+      <li><code>/스펙</code> <span>지휘관의 니케 스펙</span></li>
+      <li><code>/우공합</code> <span>우월코드 + 공격력 합계</span></li>
+      <li><code>/순위</code> <span>캐릭터별 우공합 순위</span></li>
+      <li><code>/콘솔</code> <span>기업별 콘솔 레벨</span></li>
+      <li><code>/명단</code> <span>등록된 지휘관 명단</span></li>
+      <li><code>/설정확인</code> <span>이 서버의 설정 보기</span></li>
+      <li><code>/도움말</code> <span>명령 목록과 설정 방법</span></li>
+      <li><code>/피드백</code> <span>불편한 점·오류 제보</span></li>
+    </ul></div>
+    <div class="card"><h3>관리자 <span style="color:var(--muted);font-weight:400;font-size:13px">서버 관리 권한</span></h3><ul>
+      <li><code>/시트설정</code> <span>이 서버에서 쓸 시트 연결</span></li>
+      <li><code>/갱신</code> <span>시트를 새로 읽기</span></li>
+      <li><code>/채널설정</code> <span>이 채널에서만 세실봇 쓰기</span></li>
+      <li><code>/채널해제</code> <span>채널 제한 풀기</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>문의</h2>
+  <div class="done">불편한 점, 바라는 기능, 오류는 디스코드에서 <code>/피드백</code> 으로 보내 주세요. 운영자에게 바로 전달돼요.</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a>
+  <p>세실봇은 팬이 만든 무료 도구이며 SHIFT UP 및 「승리의 여신: 니케」 공식과 관련이 없습니다. 운영: 아센즈</p>
+</div></footer>
+</body>
+</html>
