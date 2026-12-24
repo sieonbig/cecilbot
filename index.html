@@ -5,164 +5,200 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세실봇 — 디스코드에서 바로 보는 니케 스펙표 봇</title>
 <meta name="description" content="니케 육성표(구글 시트)를 디스코드 슬래시 명령으로 바로 보여 주는 봇">
-<meta name="theme-color" content="#07100c">
+<meta name="theme-color" content="#000000">
 <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">
-    <img class="mark" src="icon.svg" width="28" height="28" alt="">
+    <img class="mark" src="icon.svg" width="26" height="26" alt="">
     세실봇
   </a>
-  <nav><a href="#preview">미리보기</a><a href="#setup">처음 설정</a><a href="#commands">명령어</a><a class="hide-sm" href="#faq">자주 묻는 질문</a></nav>
+  <nav class="nav-main" aria-label="주요 메뉴"><a href="#preview">미리보기</a><a href="#setup">처음 설정</a><a href="#commands">명령어</a><a href="#faq">자주 묻는 질문</a><a href="updates.html">업데이트</a></nav>
+  <a class="head-cta" href="https://discord.com/oauth2/authorize?client_id=1547573884717637762&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">초대하기</a>
 </div></header>
 
-<div class="hero"><div class="wrap">
-  <div>
-    <h1 class="hero-in">디스코드에서 바로 보는<br><em>니케 스펙표</em> 봇</h1>
-    <p class="lead hero-in" style="--d:.08s">니케 육성표를 구글 시트에 적어 두면, 서버 멤버 누구나 슬래시 명령으로 지휘관별 스펙·우공합·순위·콘솔 레벨을 바로 볼 수 있어요.</p>
-    <div class="actions hero-in" style="--d:.16s">
-      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1547573884717637762&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        서버에 초대하기
-      </a>
-      <a class="btn ghost" href="#setup">설정 방법 보기</a>
-    </div>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <h1 class="hero-in"><span class="hl">디스코드</span>에서 바로 보는 <br><em>니케 스펙표</em> 봇</h1>
+  <p class="lead hero-in" style="--d:.08s">니케 육성표를 구글 시트에 적어 두면, 서버 멤버 누구나 슬래시 명령으로 지휘관별 스펙·우공합·순위·콘솔 레벨을 바로 볼 수 있어요.</p>
+  <div class="actions hero-in" style="--d:.16s">
+    <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1547573884717637762&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands"><span class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>서버에 초대하기</span></a>
+    <a class="btn ghost" href="#setup">설정 방법 보기</a>
   </div>
-
-  <div class="preview hero-in" style="--d:.24s" aria-label="세실봇 첫 안내 메시지 예시">
-    <div class="msg">
-      <div class="msg-head"><img class="avatar" src="avatar.svg" width="38" height="38" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
-      <div class="embed">
-        <div class="embed-title">👋 세실봇을 불러 주셔서 고마워요!</div>
-        <div class="embed-desc">우리 서버 니케 육성표(구글 시트)를<br>디스코드에서 바로 보여 주는 봇이에요.</div>
-        <div class="embed-field"><b>🔎 주요 명령</b>
-          <span><code>/스펙</code> — 지휘관의 니케 스펙<br><code>/우공합</code> — 우월코드 + 공격력 합계<br><code>/순위</code> — 캐릭터별 우공합 순위</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div></div>
-
-<main>
-<section id="preview"><div class="wrap">
-  <div class="sec-head reveal"><h2>이렇게 보여요</h2><p>명령을 치면 시트에 적힌 내용이 바로 이런 메시지로 나와요.</p></div>
-  <div class="shots">
-    <div class="shot-col">
-      <div class="msg reveal" aria-label="/스펙 결과 예시">
-        <div class="msg-used"><span class="used-av" aria-hidden="true"></span><b>초록여우</b> 님이 <code>/스펙</code> 사용</div>
-        <div class="msg-head"><img class="avatar" src="avatar.svg" width="38" height="38" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
-        <div class="embed gold">
-          <div class="embed-title">🛡️ [초록여우] 지휘관 - 캐릭터 A 스펙</div>
-          <div class="embed-field"><b>🔹 캐릭터 A</b>
-            <span>• <b>우월코드:</b> 16.55%<br>• <b>공격력 증가:</b> 18.20%<br>• <b>최대 장탄 증가:</b> 42.31%<br>• <b>돌파/코어강화:</b> 3돌<br>• <b>소장품/애장품:</b> 15단계</span>
-          </div>
-          <div class="embed-foot">우리 서버 육성표 • 3버스트</div>
-        </div>
-      </div>
-      <div class="msg reveal" style="--d:.08s" aria-label="/우공합 결과 예시">
-        <div class="msg-used"><span class="used-av" aria-hidden="true"></span><b>초록여우</b> 님이 <code>/우공합</code> 사용</div>
-        <div class="msg-head"><img class="avatar" src="avatar.svg" width="38" height="38" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
-        <div class="embed purple">
-          <div class="embed-title">⚔️ [초록여우] 지휘관 - 캐릭터 A 우공합</div>
-          <div class="embed-field"><b>🔹 캐릭터 A</b>
-            <span>• <b>우월코드:</b> <code>16.55%</code><br>• <b>공격력:</b> <code>18.20%</code><br>👉 <b>우공합:</b> <b><code>34.75%</code></b></span>
-          </div>
-          <div class="embed-foot">우리 서버 육성표 • 3버스트 우공합</div>
-        </div>
-      </div>
-    </div>
-    <div class="shot-col">
-      <div class="msg reveal" style="--d:.12s" aria-label="/순위 결과 예시">
-        <div class="msg-used"><span class="used-av" aria-hidden="true"></span><b>달빛지휘관</b> 님이 <code>/순위</code> 사용</div>
-        <div class="msg-head"><img class="avatar" src="avatar.svg" width="38" height="38" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
-        <div class="embed gold">
-          <div class="embed-title">🏆 [캐릭터 A] 전체 유저 우공합 순위</div>
-          <div class="embed-desc">우월코드 + 공격력 수치가 높은 순서입니다.</div>
-          <ol class="rank">
-            <li><i>🥇</i><span><b>달빛지휘관</b> : <b><code>35.10%</code></b> <small>(우 <code>17.20%</code> / 공 <code>17.90%</code>)</small></span></li>
-            <li><i>🥈</i><span><b>초록여우</b> : <b><code>34.75%</code></b> <small>(우 <code>16.55%</code> / 공 <code>18.20%</code>)</small></span></li>
-            <li><i>🥉</i><span><b>새벽커피</b> : <b><code>31.42%</code></b> <small>(우 <code>15.12%</code> / 공 <code>16.30%</code>)</small></span></li>
-            <li><i><b>4위</b></i><span><b>모래시계</b> : <b><code>27.80%</code></b> <small>(우 <code>13.60%</code> / 공 <code>14.20%</code>)</small></span></li>
-            <li><i><b>5위</b></i><span><b>고양이장군</b> : <b><code>22.05%</code></b> <small>(우 <code>10.05%</code> / 공 <code>12.00%</code>)</small></span></li>
-          </ol>
-          <div class="embed-foot">우리 서버 육성표 • 3버스트 • 총 5명</div>
-        </div>
-      </div>
-      <p class="shot-note reveal" style="--d:.16s">예시 화면이에요. 닉네임과 수치는 지어낸 거예요. 실제로는 「캐릭터 A」 자리에 시트에 적힌 니케 이름이, 맨 아래 「우리 서버 육성표」 자리에 서버가 연결한 시트 제목이 나와요.</p>
-    </div>
-  </div>
-
-  <ul class="feats">
-    <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <div><b>입력하면 목록이 떠요</b><span>닉네임과 캐릭터를 치는 동안 후보가 떠서 고르기만 하면 돼요. 캐릭터는 자주 쓰는 줄임말로도 찾아요.</span></div></li>
-    <li class="reveal" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg>
-      <div><b>버스트별로 한 번에</b><span>3·2·1버스트를 모두 보거나, 버스트나 캐릭터 하나만 골라 볼 수 있어요.</span></div></li>
-    <li class="reveal" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/><path d="M21 12H9" opacity=".45"/></svg>
-      <div><b>길면 버튼으로 넘겨요</b><span>결과가 길면 ◀ ▶ 버튼으로 다음 장을 봐요. 버튼은 10분 동안 쓸 수 있어요.</span></div></li>
-    <li class="reveal" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.9 8 9 4.6-1.1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-      <div><b>서버마다 따로</b><span>서버마다 자기 시트만 연결돼요. 시트를 바꾸는 명령은 서버 관리 권한이 있는 사람만 써요.</span></div></li>
-  </ul>
 </div></section>
 
-<section id="setup"><div class="wrap">
+<section id="preview" class="sec">
+  <div class="wrap">
+    <div class="sec-head center reveal"><h2>이렇게 보여요</h2><p>명령을 치면 시트에 적힌 내용이 바로 이런 메시지로 나와요.</p></div>
+  </div>
+
+  <div class="slider reveal" role="region" aria-roledescription="슬라이드" aria-label="세실봇 결과 예시">
+    <div class="slides" tabindex="0" aria-label="결과 예시. 왼쪽, 오른쪽 화살표 키로 넘겨요">
+      <figure class="slide" aria-roledescription="예시" aria-label="1 / 3, /스펙 결과">
+        <figcaption class="slide-cap"><code>/스펙</code><span>지휘관의 니케 스펙</span></figcaption>
+        <div class="msg">
+          <div class="msg-used"><span class="used-av" aria-hidden="true"></span><b>초록여우</b> 님이 <code>/스펙</code> 사용</div>
+          <div class="msg-head"><img class="avatar" src="avatar.svg" width="40" height="40" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
+          <div class="embed gold">
+            <div class="embed-title">[초록여우] 지휘관 - 캐릭터 A 스펙</div>
+            <div class="embed-field"><b>캐릭터 A</b>
+              <span>• <b>우월코드:</b> 16.55%<br>• <b>공격력 증가:</b> 18.20%<br>• <b>최대 장탄 증가:</b> 42.31%<br>• <b>돌파/코어강화:</b> 3돌<br>• <b>소장품/애장품:</b> 15단계</span>
+            </div>
+            <div class="embed-foot">우리 서버 육성표 • 3버스트</div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="slide" aria-roledescription="예시" aria-label="2 / 3, /우공합 결과">
+        <figcaption class="slide-cap"><code>/우공합</code><span>우월코드 + 공격력 합계</span></figcaption>
+        <div class="msg">
+          <div class="msg-used"><span class="used-av" aria-hidden="true"></span><b>초록여우</b> 님이 <code>/우공합</code> 사용</div>
+          <div class="msg-head"><img class="avatar" src="avatar.svg" width="40" height="40" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
+          <div class="embed purple">
+            <div class="embed-title">[초록여우] 지휘관 - 캐릭터 A 우공합</div>
+            <div class="embed-field"><b>캐릭터 A</b>
+              <span>• <b>우월코드:</b> <code>16.55%</code><br>• <b>공격력:</b> <code>18.20%</code><br>• <b>우공합:</b> <b><code>34.75%</code></b></span>
+            </div>
+            <div class="embed-foot">우리 서버 육성표 • 3버스트 우공합</div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="slide" aria-roledescription="예시" aria-label="3 / 3, /순위 결과">
+        <figcaption class="slide-cap"><code>/순위</code><span>캐릭터별 우공합 순위</span></figcaption>
+        <div class="msg">
+          <div class="msg-used"><span class="used-av" aria-hidden="true"></span><b>달빛지휘관</b> 님이 <code>/순위</code> 사용</div>
+          <div class="msg-head"><img class="avatar" src="avatar.svg" width="40" height="40" alt=""><div><span class="msg-name">세실봇</span><span class="app-tag">앱</span><span class="msg-time">오늘</span></div></div>
+          <div class="embed gold">
+            <div class="embed-title">[캐릭터 A] 전체 유저 우공합 순위</div>
+            <div class="embed-desc">우월코드 + 공격력 수치가 높은 순서입니다.</div>
+            <ol class="rank">
+              <li><i>1위</i><span><b>달빛지휘관</b> : <b><code>35.10%</code></b> <small>(우 <code>17.20%</code> / 공 <code>17.90%</code>)</small></span></li>
+              <li><i>2위</i><span><b>초록여우</b> : <b><code>34.75%</code></b> <small>(우 <code>16.55%</code> / 공 <code>18.20%</code>)</small></span></li>
+              <li><i>3위</i><span><b>새벽커피</b> : <b><code>31.42%</code></b> <small>(우 <code>15.12%</code> / 공 <code>16.30%</code>)</small></span></li>
+              <li><i>4위</i><span><b>모래시계</b> : <b><code>27.80%</code></b> <small>(우 <code>13.60%</code> / 공 <code>14.20%</code>)</small></span></li>
+              <li><i>5위</i><span><b>고양이장군</b> : <b><code>22.05%</code></b> <small>(우 <code>10.05%</code> / 공 <code>12.00%</code>)</small></span></li>
+            </ol>
+            <div class="embed-foot">우리 서버 육성표 • 3버스트 • 총 5명</div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="slider-ctrl">
+      <button class="arrow prev" type="button" aria-label="이전 예시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="dots">
+        <button class="dot" type="button" aria-label="1번 예시: /스펙"></button>
+        <button class="dot" type="button" aria-label="2번 예시: /우공합"></button>
+        <button class="dot" type="button" aria-label="3번 예시: /순위"></button>
+      </div>
+      <button class="arrow next" type="button" aria-label="다음 예시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="shot-note">예시 화면이에요. 닉네임과 수치는 지어낸 거예요. 실제로는 「캐릭터 A」 자리에 시트에 적힌 니케 이름이, 맨 아래 「우리 서버 육성표」 자리에 서버가 연결한 시트 제목이 나와요.</p>
+
+    <div class="specs">
+      <dl>
+        <div class="reveal"><dt>검색</dt><dd>닉네임과 캐릭터를 치는 동안 후보가 떠서 고르기만 하면 돼요. 캐릭터는 자주 쓰는 줄임말로도 찾아요.</dd></div>
+        <div class="reveal"><dt>읽기 전용</dt><dd>세실봇은 시트를 읽기만 하고 고치거나 지우지 않아요. 서버에서 오가는 대화도 읽지 않아요.</dd></div>
+        <div class="reveal"><dt>서버별 분리</dt><dd>서버마다 자기 시트만 연결돼요. 시트를 바꾸는 명령은 서버 관리 권한이 있는 사람만 써요.</dd></div>
+        <div class="reveal"><dt>24시간 운영</dt><dd>새벽에도 바로 조회할 수 있어요. 상태를 1분마다 자동으로 점검하고, 봇이 꺼지면 스스로 다시 켜져요.</dd></div>
+        <div class="reveal"><dt>자동 백업</dt><dd>서버 설정을 매일 자동으로 백업하고 최근 3일치를 보관해요. 문제가 생겨도 되돌릴 수 있어요.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="sec"><div class="wrap">
   <div class="sec-head reveal"><h2>처음 설정</h2><p>서버 관리자가 한 번만 하면 돼요.</p></div>
-  <div class="setup">
-    <ol class="steps">
-      <li class="reveal"><strong><a href="https://docs.google.com/spreadsheets/d/1_Faap0JwXzSWHOFXR8ohKkYQlvlOGbGzKl5WwWkJLTI/copy">양식 사본 만들기</a></strong>
-        <span>세실봇 육성표 템플릿의 사본을 만들고 스펙을 채워 주세요. 탭 이름은 바꾸지 마세요.</span></li>
-      <li class="reveal"><strong>사본의 공유 설정 바꾸기</strong>
-        <span><b>링크가 있는 모든 사용자(편집자)</b>로 바꿔 주세요. 사본은 처음에 비공개예요.<br>
-        <span class="link-warn">⚠️ 이 시트는 링크만 있으면 누구나 수정할 수 있어요. 이 서버 밖이나 다른 커뮤니티에는 링크를 올리지 말아 주세요.</span>
-        링크 공유가 싫으면 세실봇 계정에 보기 권한으로 공유해도 돼요. 계정 주소는 <code>/도움말</code>에서 볼 수 있어요.</span></li>
-      <li class="reveal"><strong><code>/시트설정</code> 으로 연결하기</strong>
-        <span>시트 주소를 넣으면 이 서버에서 쓸 시트로 연결돼요.</span></li>
-      <li class="reveal"><strong>세실봇을 쓸 채널에서 <code>/채널설정</code></strong>
-        <span>그 채널에서만 세실봇 명령을 쓰고, 세실봇 공지도 그 채널로 받아요.</span></li>
-      <li class="reveal"><strong>멤버들이 시트에 정보 적기</strong>
-        <span>멤버들이 자기 닉네임과 보유한 니케 정보를 직접 적으면 사용 준비 끝이에요.<br>
-        새로 적은 내용은 최대 5분 뒤 반영돼요. 바로 보려면 관리자가 <code>/갱신</code> 을 해요.</span></li>
-    </ol>
-    <div class="sticky-side reveal" style="--d:.1s">
-      <div class="callout warn" role="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
-        <div><div class="t"><code>/채널설정</code> 을 안 하면</div>
-          <ul><li>모든 채널에서 세실봇 명령을 쓸 수 있어요.</li>
-          <li>세실봇 공지가 시스템 채널이나 첫 채널로 가서 규칙·공지 채널에 올라갈 수 있어요. 꼭 설정해 주세요.</li></ul>
-        </div>
+  <ol class="steps">
+    <li class="reveal"><strong><a href="https://docs.google.com/spreadsheets/d/1_Faap0JwXzSWHOFXR8ohKkYQlvlOGbGzKl5WwWkJLTI/copy">양식 사본 만들기</a></strong>
+      <span>세실봇 육성표 템플릿의 사본을 만들고 스펙을 채워 주세요. 탭 이름은 바꾸지 마세요.</span></li>
+    <li class="reveal"><strong>사본의 공유 설정 바꾸기</strong>
+      <span><b>링크가 있는 모든 사용자(편집자)</b>로 바꿔 주세요. 사본은 처음에 비공개예요.
+      <span class="link-warn">이 시트는 링크만 있으면 누구나 수정할 수 있어요. 이 서버 밖이나 다른 커뮤니티에는 링크를 올리지 말아 주세요.</span>
+      링크 공유가 싫으면 세실봇 계정에 보기 권한으로 공유해도 돼요. 계정 주소는 <code>/도움말</code>에서 볼 수 있어요.</span></li>
+    <li class="reveal"><strong><code>/시트설정</code> 으로 연결하기</strong>
+      <span>시트 주소를 넣으면 이 서버에서 쓸 시트로 연결돼요.</span></li>
+    <li class="reveal"><strong>세실봇을 쓸 채널에서 <code>/채널설정</code></strong>
+      <span>그 채널에서만 세실봇 명령을 쓰고, 세실봇 공지도 그 채널로 받아요.</span></li>
+    <li class="reveal"><strong>멤버들이 시트에 정보 적기</strong>
+      <span>멤버들이 자기 닉네임과 보유한 니케 정보를 직접 적으면 사용 준비 끝이에요.<br>
+      새로 적은 내용은 최대 5분 뒤 반영돼요. 바로 보려면 관리자가 <code>/갱신</code> 을 해요.</span></li>
+  </ol>
+
+  <div class="setup-warn reveal" role="note">
+    <p class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg><span><code>/채널설정</code> 을 안 하면</span></p>
+    <ul><li>모든 채널에서 세실봇 명령을 쓸 수 있어요.</li>
+    <li>세실봇 공지가 시스템 채널이나 첫 채널로 가서 규칙·공지 채널에 올라갈 수 있어요. 꼭 설정해 주세요.</li></ul>
+  </div>
+</div></section>
+
+<section id="commands" class="sec"><div class="wrap">
+  <div class="sec-head reveal"><h2>명령어</h2></div>
+
+  <div class="pill reveal" role="tablist" aria-label="명령어 종류">
+    <span class="pill-thumb" aria-hidden="true"></span>
+    <button type="button" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true">일반</button>
+    <button type="button" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" tabindex="-1">관리자</button>
+  </div>
+
+  <div class="cmd-panel reveal" id="panel-all" role="tabpanel" aria-labelledby="tab-all">
+    <h3 class="cmd-group">누구나</h3>
+    <div class="wheel">
+      <ul class="wheel-list" role="listbox" tabindex="0" aria-label="일반 명령어. 위, 아래 화살표 키로 골라요">
+        <li role="option" id="c-spec"><span class="c">/스펙</span> <span class="d">한 사람이 키운 니케의 스펙을 보여 줘요</span> <span class="m">우월코드, 공격력, 최대 장탄, 돌파·코어강화, 소장품·애장품까지 시트에 적힌 그대로 나와요.</span> <span class="u"><span class="o"><span class="on">닉네임</span> <span class="must">필수</span> <span class="ox">시트에 적힌 이름이에요. 몇 글자만 치면 비슷한 이름이 떠요</span></span> <span class="o"><span class="on">버스트</span> <span class="opt">선택</span> <span class="ox">1, 2, 3버스트 중 하나만 볼 때 골라요. 비우면 셋 다 나와요</span></span> <span class="o"><span class="on">캐릭터</span> <span class="opt">선택</span> <span class="ox">니케 한 명만 볼 때 골라요. ‘수화’, ‘흑련’ 같은 줄임말도 돼요</span></span></span></li>
+        <li role="option" id="c-ugh"><span class="c">/우공합</span> <span class="d">우월코드와 공격력을 더한 값을 보여 줘요</span> <span class="m">‘우공합’은 우월코드와 공격력 수치를 더한 값이에요. 직접 계산하지 않아도 니케별로 합계가 나와요.</span> <span class="u"><span class="o"><span class="on">닉네임</span> <span class="must">필수</span> <span class="ox">시트에 적힌 이름이에요. 몇 글자만 치면 비슷한 이름이 떠요</span></span> <span class="o"><span class="on">버스트</span> <span class="opt">선택</span> <span class="ox">1, 2, 3버스트 중 하나만 볼 때 골라요. 비우면 셋 다 나와요</span></span> <span class="o"><span class="on">캐릭터</span> <span class="opt">선택</span> <span class="ox">니케 한 명만 볼 때 골라요. ‘수화’, ‘흑련’ 같은 줄임말도 돼요</span></span></span></li>
+        <li role="option" id="c-rank"><span class="c">/순위</span> <span class="d">한 캐릭터를 누가 가장 잘 키웠는지 보여 줘요</span> <span class="m">캐릭터를 하나 고르면, 우리 서버 멤버들을 우공합이 높은 순서로 줄 세워 줘요. 한 번에 15명씩 나오고 버튼으로 넘겨요.</span> <span class="u"><span class="o"><span class="on">캐릭터</span> <span class="must">필수</span> <span class="ox">순위를 볼 니케 한 명이에요. ‘수화’, ‘흑련’ 같은 줄임말도 돼요</span></span></span></li>
+        <li role="option" id="c-console"><span class="c">/콘솔</span> <span class="d">한 사람의 콘솔 레벨을 보여 줘요</span> <span class="m">시트의 콘솔 레벨 탭에 적힌 레벨이 기업별로 나와요.</span> <span class="u"><span class="o"><span class="on">닉네임</span> <span class="must">필수</span> <span class="ox">시트에 적힌 이름이에요. 몇 글자만 치면 비슷한 이름이 떠요</span></span></span></li>
+        <li role="option" id="c-list"><span class="c">/명단</span> <span class="d">시트에 등록된 멤버를 모두 보여 줘요</span> <span class="m">누가 육성표에 닉네임을 적었는지 한눈에 볼 수 있어요. 내 닉네임이 잘 들어갔는지 확인할 때도 써요.</span> <span class="u">없어요. 명령만 치면 돼요</span></li>
+        <li role="option" id="c-check"><span class="c">/설정확인</span> <span class="d">우리 서버의 세실봇 설정을 보여 줘요</span> <span class="m">어떤 시트가 연결돼 있는지, 어느 채널에서 쓰게 돼 있는지 확인할 수 있어요.</span> <span class="u">없어요. 명령만 치면 돼요</span></li>
+        <li role="option" id="c-help"><span class="c">/도움말</span> <span class="d">세실봇 사용법을 알려 줘요</span> <span class="m">쓸 수 있는 명령과 처음 설정하는 순서가 나와요. 시트를 공유할 때 필요한 세실봇 계정 주소도 여기 있어요.</span> <span class="u">없어요. 명령만 치면 돼요</span></li>
+        <li role="option" id="c-fb"><span class="c">/피드백</span> <span class="d">세실봇 운영자에게 의견을 보내요</span> <span class="m">불편한 점, 바라는 기능, 오류를 적어 보내면 운영자에게 바로 전달돼요. 1분에 한 번 보낼 수 있어요.</span> <span class="u"><span class="o"><span class="on">보낼 내용</span> <span class="must">필수</span> <span class="ox">명령을 치면 뜨는 창에 써요. 1000자까지 돼요</span></span></span></li>
+      </ul>
+    </div>
+    <div class="cmd-detail">
+      <p class="cmd-name">/스펙</p>
+      <div aria-live="polite">
+        <p class="cmd-desc">한 사람이 키운 니케의 스펙을 보여 줘요</p>
+        <p class="cmd-more">우월코드, 공격력, 최대 장탄, 돌파·코어강화, 소장품·애장품까지 시트에 적힌 그대로 나와요.</p>
+        <p class="cmd-need"><b>입력할 것</b><span class="need-list"><span class="o"><span class="on">닉네임</span> <span class="must">필수</span> <span class="ox">시트에 적힌 이름이에요. 몇 글자만 치면 비슷한 이름이 떠요</span></span> <span class="o"><span class="on">버스트</span> <span class="opt">선택</span> <span class="ox">1, 2, 3버스트 중 하나만 볼 때 골라요. 비우면 셋 다 나와요</span></span> <span class="o"><span class="on">캐릭터</span> <span class="opt">선택</span> <span class="ox">니케 한 명만 볼 때 골라요. ‘수화’, ‘흑련’ 같은 줄임말도 돼요</span></span></span></p>
       </div>
+      <p class="cmd-who">누구나 쓸 수 있어요</p>
+    </div>
+  </div>
+
+  <div class="cmd-panel reveal" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
+    <h3 class="cmd-group">관리자 <small>서버 관리 권한</small></h3>
+    <div class="wheel">
+      <ul class="wheel-list" role="listbox" tabindex="0" aria-label="관리자 명령어. 위, 아래 화살표 키로 골라요">
+        <li role="option" id="c-sheet"><span class="c">/시트설정</span> <span class="d">구글 시트를 우리 서버에 연결해요</span> <span class="m">시트 주소를 붙여 넣으면, 그때부터 세실봇이 그 시트를 읽어서 보여 줘요. 처음 설정할 때 한 번만 하면 돼요.</span> <span class="u"><span class="o"><span class="on">구글 시트 주소</span> <span class="must">필수</span> <span class="ox">시트의 공유 링크를 그대로 붙여 넣어요. 시트 ID만 넣어도 돼요</span></span></span></li>
+        <li role="option" id="c-refresh"><span class="c">/갱신</span> <span class="d">시트에서 고친 내용을 바로 불러와요</span> <span class="m">시트를 고치면 원래 최대 5분 뒤에 반영돼요. 기다리지 않고 바로 보고 싶을 때 써요. 서버마다 1분에 한 번 쓸 수 있어요.</span> <span class="u">없어요. 명령만 치면 돼요</span></li>
+        <li role="option" id="c-ch"><span class="c">/채널설정</span> <span class="d">세실봇을 쓸 채널을 하나로 정해요</span> <span class="m">이 명령을 친 채널에서만 세실봇을 쓸 수 있게 돼요. 세실봇 공지도 그 채널로 와요.</span> <span class="u">없어요. 원하는 채널에서 치면 돼요</span></li>
+        <li role="option" id="c-unch"><span class="c">/채널해제</span> <span class="d">정해 둔 채널을 풀어요</span> <span class="m">/채널설정을 취소하는 명령이에요. 다시 모든 채널에서 세실봇을 쓸 수 있어요.</span> <span class="u">없어요. 명령만 치면 돼요</span></li>
+      </ul>
+    </div>
+    <div class="cmd-detail">
+      <p class="cmd-name">/시트설정</p>
+      <div aria-live="polite">
+        <p class="cmd-desc">구글 시트를 우리 서버에 연결해요</p>
+        <p class="cmd-more">시트 주소를 붙여 넣으면, 그때부터 세실봇이 그 시트를 읽어서 보여 줘요. 처음 설정할 때 한 번만 하면 돼요.</p>
+        <p class="cmd-need"><b>입력할 것</b><span class="need-list"><span class="o"><span class="on">구글 시트 주소</span> <span class="must">필수</span> <span class="ox">시트의 공유 링크를 그대로 붙여 넣어요. 시트 ID만 넣어도 돼요</span></span></span></p>
+      </div>
+      <p class="cmd-who">서버 관리 권한이 있는 사람만 써요</p>
     </div>
   </div>
 </div></section>
 
-<section id="commands"><div class="wrap">
-  <div class="sec-head reveal"><h2>명령어</h2></div>
-  <div class="cmds">
-    <div class="card reveal"><h3>누구나</h3><ul>
-      <li><code>/스펙</code> <span>지휘관의 니케 스펙</span></li>
-      <li><code>/우공합</code> <span>우월코드 + 공격력 합계</span></li>
-      <li><code>/순위</code> <span>캐릭터별 우공합 순위</span></li>
-      <li><code>/콘솔</code> <span>기업별 콘솔 레벨</span></li>
-      <li><code>/명단</code> <span>등록된 지휘관 명단</span></li>
-      <li><code>/설정확인</code> <span>이 서버의 설정 보기</span></li>
-      <li><code>/도움말</code> <span>명령 목록과 설정 방법</span></li>
-      <li><code>/피드백</code> <span>불편한 점·오류 제보</span></li>
-    </ul></div>
-    <div class="card reveal" style="--d:.1s"><h3>관리자 <small>서버 관리 권한</small></h3><ul>
-      <li><code>/시트설정</code> <span>이 서버에서 쓸 시트 연결</span></li>
-      <li><code>/갱신</code> <span>시트를 새로 읽기</span></li>
-      <li><code>/채널설정</code> <span>이 채널에서만 세실봇 쓰기</span></li>
-      <li><code>/채널해제</code> <span>채널 제한 풀기</span></li>
-    </ul></div>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
+<section id="faq" class="sec"><div class="wrap">
   <div class="sec-head reveal"><h2>자주 묻는 질문</h2></div>
   <div class="faq">
     <details class="reveal"><summary>돈이 드나요?</summary>
@@ -180,34 +216,28 @@
   </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
-  <div class="sec-head reveal"><h2>문의</h2></div>
-  <div class="callout ok reveal">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
-    <div>불편한 점, 바라는 기능, 오류는 디스코드에서 <code>/피드백</code> 으로 보내 주세요. 운영자에게 바로 전달돼요.</div>
-  </div>
-</div></section>
-
 <section class="cta"><div class="wrap">
   <div class="cta-box reveal">
     <h2>우리 서버에도 세실봇을 불러 볼까요?</h2>
     <p>초대하고 처음 설정 다섯 단계만 하면 바로 써요.</p>
     <div class="actions">
-      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1547573884717637762&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        서버에 초대하기
-      </a>
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1547573884717637762&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands"><span class="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>서버에 초대하기</span></a>
       <a class="btn ghost" href="#setup">설정 방법 다시 보기</a>
     </div>
+  </div>
+  <div class="contact reveal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+    <p><strong>문의</strong>불편한 점, 바라는 기능, 오류는 디스코드에서 <code>/피드백</code> 으로 보내 주세요. 운영자에게 바로 전달돼요.</p>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></div>
+  <div class="links"><a href="updates.html">업데이트 소식</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></div>
   <p>세실봇은 팬이 만든 무료 도구이며 SHIFT UP 및 「승리의 여신: 니케」 공식과 관련이 없습니다. 운영: 아센즈</p>
 </div></footer>
 
 <script src="reveal.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
